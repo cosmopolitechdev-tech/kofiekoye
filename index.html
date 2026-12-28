@@ -17,21 +17,24 @@
     />
 
     <style>
+      /* The desktop app's colours (ui_registry.py COLORS), so the page and the program look alike. */
       :root {
-        --board: #1f3d2e;
-        --board-ink: #f3efe3;
-        --board-line: rgba(243, 239, 227, 0.16);
-        --gold: #e4b75c;
-        --paper: #fbfaf5;
-        --card: #1f3d2e;
-        --ink: #16263a;
-        --ink-soft: #4a5568;
-        --stamp: #a6362b;
-        --stamp-deep: #7e281f;
-        --line: rgba(22, 38, 58, 0.12);
-        --card-ink: #f3efe3;
-        --card-ink-soft: #c9be9b;
-        --card-line: rgba(243, 239, 227, 0.18);
+        --board: #0b4466;
+        --board-ink: #ffffff;
+        --board-ink-soft: #a9c4d8;
+        --board-line: rgba(255, 255, 255, 0.16);
+        --highlight: #5ec4ec;
+        --bg: #c9e6f2;
+        --card: #e4f2f8;
+        --ink: #14212e;
+        --ink-soft: #4b5a68;
+        --accent: #0a7ea4;
+        --accent-deep: #08698a;
+        --link: #1d4e79;
+        --line: rgba(11, 68, 102, 0.2);
+        --card-ink: #14212e;
+        --card-ink-soft: #4b5a68;
+        --card-line: rgba(11, 68, 102, 0.18);
       }
       * {
         box-sizing: border-box;
@@ -41,7 +44,7 @@
       }
       body {
         margin: 0;
-        background: var(--paper);
+        background: var(--bg);
         color: var(--ink);
         font-family: "Inter", sans-serif;
         line-height: 1.62;
@@ -59,7 +62,7 @@
         transition: color 0.15s ease;
       }
       a:hover {
-        color: var(--stamp);
+        color: var(--accent-deep);
       }
       .wrap {
         max-width: 920px;
@@ -86,7 +89,7 @@
         position: sticky;
         top: 0;
         z-index: 40;
-        background: rgba(31, 61, 46, 0.94);
+        background: rgba(11, 68, 102, 0.94);
         backdrop-filter: blur(6px);
         border-bottom: 1px solid var(--board-line);
       }
@@ -105,7 +108,7 @@
         font-weight: 700;
         font-size: 1.22rem;
         letter-spacing: 0.01em;
-        color: var(--gold);
+        color: var(--highlight);
         display: flex;
         align-items: center;
         gap: 9px;
@@ -162,18 +165,18 @@
       }
       .nav-links a:hover {
         opacity: 1;
-        background: rgba(243, 239, 227, 0.12);
-        color: var(--gold);
+        background: rgba(255, 255, 255, 0.12);
+        color: var(--highlight);
       }
       .nav-links a.buy-link {
-        color: var(--gold);
+        color: var(--highlight);
         font-weight: 700;
         opacity: 1;
-        border: 1px solid var(--gold);
+        border: 1px solid var(--highlight);
         margin: 0 6px;
       }
       .nav-links a.buy-link:hover {
-        background: var(--gold);
+        background: var(--highlight);
         color: var(--board);
       }
       #buy {
@@ -190,7 +193,7 @@
         margin: 0;
       }
       .nav a.pill:hover {
-        background: var(--stamp);
+        background: var(--accent);
         color: #fff;
       }
       @media (max-width: 640px) {
@@ -230,7 +233,7 @@
       .hero {
         background:
           radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.05), transparent 40%),
-          linear-gradient(180deg, #1f3d2e 0%, #1b3527 100%);
+          linear-gradient(180deg, var(--board) 0%, #08344f 100%);
         color: var(--board-ink);
         padding: 58px 0 90px;
         position: relative;
@@ -272,7 +275,7 @@
         left: -14px;
         z-index: 4;
         transform: rotate(-35deg);
-        background: var(--stamp);
+        background: var(--accent);
         color: #fff;
         padding: 12px 30px 12px 22px;
         border-radius: 2px;
@@ -307,7 +310,7 @@
           box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
         }
         50% {
-          box-shadow: 0 6px 20px rgba(228, 183, 92, 0.55);
+          box-shadow: 0 6px 20px rgba(94, 196, 236, 0.55);
         }
       }
       @media (max-width: 640px) {
@@ -350,7 +353,7 @@
         font-size: clamp(1.2rem, 2.8vw, 1.55rem);
         letter-spacing: 0.03em;
         text-transform: uppercase;
-        color: var(--gold);
+        color: var(--highlight);
         margin: 8px auto 0;
         max-width: 40ch;
         opacity: 0;
@@ -359,7 +362,7 @@
       .hero h1 {
         font-size: clamp(2.2rem, 5.4vw, 3.5rem);
         font-weight: 900;
-        color: var(--gold);
+        color: var(--highlight);
         line-height: 1.1;
         margin: 14px auto 18px;
         max-width: 24ch;
@@ -411,7 +414,7 @@
         text-decoration: none;
         padding: 12px 22px;
         border-radius: 3px;
-        background: var(--stamp);
+        background: var(--accent);
         color: #fff;
         transition:
           transform 0.12s ease,
@@ -420,8 +423,8 @@
       }
       .dl-btn:hover {
         transform: translateY(-2px) scale(1.02);
-        background: var(--stamp-deep);
-        color: var(--gold);
+        background: var(--accent-deep);
+        color: #fff;
       }
       .dl-btn .dl-edition {
         font-weight: 700;
@@ -446,12 +449,12 @@
           color 0.15s ease;
       }
       .btn-demo {
-        background: var(--gold);
+        background: var(--highlight);
         color: var(--board);
       }
       .btn-demo:hover {
         transform: translateY(-2px) scale(1.02);
-        background: #f0c978;
+        background: #8ad5f2;
         color: var(--board);
       }
       .hero .dl-btn,
@@ -464,12 +467,12 @@
       .hero-note {
         margin-top: 14px;
         font-size: 0.82rem;
-        color: #b9c0ae;
+        color: var(--board-ink-soft);
         opacity: 0;
         animation: riseIn 0.7s ease forwards 0.68s;
       }
       .hero-note a {
-        color: var(--gold);
+        color: var(--highlight);
         font-weight: 600;
       }
       .hero-note a:hover {
@@ -502,7 +505,7 @@
         font-size: 0.92rem;
         font-weight: 600;
         color: #fff;
-        background: var(--stamp);
+        background: var(--accent);
         width: 34px;
         height: 34px;
         border-radius: 50%;
@@ -528,7 +531,7 @@
         bottom: 0;
         width: 46px;
         height: 3px;
-        background: var(--gold);
+        background: var(--accent);
         border-radius: 2px;
       }
       .intro {
@@ -586,7 +589,7 @@
         width: 7px;
         height: 7px;
         border-radius: 50%;
-        background: var(--stamp);
+        background: var(--accent);
         display: inline-block;
         margin-bottom: 10px;
       }
@@ -600,12 +603,12 @@
         display: flex;
         gap: 16px;
         align-items: flex-start;
-        border-left: 3px solid var(--stamp);
+        border-left: 3px solid var(--accent);
       }
       .step .n {
         font-family: "IBM Plex Mono", monospace;
         font-weight: 700;
-        color: var(--gold);
+        color: var(--link);
         font-size: 1.1rem;
         flex-shrink: 0;
         width: 26px;
@@ -715,7 +718,7 @@
         gap: 16px;
       }
       .faq-item summary:hover {
-        background: rgba(166, 54, 43, 0.06);
+        background: rgba(10, 126, 164, 0.1);
       }
       .faq-item summary::-webkit-details-marker {
         display: none;
@@ -724,7 +727,7 @@
         content: "+";
         font-family: "IBM Plex Mono", monospace;
         font-size: 1.3rem;
-        color: var(--stamp);
+        color: var(--accent);
         flex-shrink: 0;
         transition: transform 0.2s ease;
       }
@@ -739,7 +742,7 @@
       }
 
       .info-card {
-        border-left: 3px solid var(--stamp);
+        border-left: 3px solid var(--accent);
         border-radius: 4px;
         padding: 26px 28px;
         margin-bottom: 18px;
@@ -765,13 +768,13 @@
       .info-card a:not(.link-btn),
       .feat a,
       .step a {
-        color: var(--gold);
+        color: var(--link);
         font-weight: 600;
       }
       .info-card a:not(.link-btn):hover,
       .feat a:hover,
       .step a:hover {
-        color: #f0631d;
+        color: var(--accent-deep);
       }
       .link-btn {
         display: inline-block;
@@ -781,11 +784,11 @@
         border-radius: 4px;
         font-weight: 700;
         text-decoration: none;
-        color: var(--gold);
-        border-bottom: 2px solid var(--gold);
+        color: var(--link);
+        border-bottom: 2px solid var(--link);
       }
       .link-btn:hover {
-        background: var(--stamp);
+        background: var(--accent);
         color: #fff;
       }
       .qr-card {
@@ -873,7 +876,7 @@
         opacity: 0.9;
       }
       .scroll-nav button:hover {
-        background: var(--stamp);
+        background: var(--accent);
         opacity: 1;
       }
 
@@ -1378,7 +1381,7 @@
       <div class="section reveal">
         <div class="cta-card">
           <div>
-            <div class="eyebrow" style="color: var(--gold)">Ready when you are</div>
+            <div class="eyebrow" style="color: var(--highlight)">Ready when you are</div>
             <h2>Download Kofiekoye and plan your whole term today.</h2>
           </div>
           <a
