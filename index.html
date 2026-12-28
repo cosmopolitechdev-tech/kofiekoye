@@ -229,6 +229,15 @@
         }
       }
 
+      @media (max-width: 370px) {
+        .nav-links a:first-child {
+          display: none;
+        }
+        .hero .app-fullname {
+          font-size: 1rem;
+        }
+      }
+
       /* Hero */
       .hero {
         background:
@@ -776,6 +785,98 @@
       .step a:hover {
         color: var(--accent-deep);
       }
+      /* Price calculator */
+      .price-line {
+        font-size: 1.02rem;
+      }
+      .price-line b {
+        color: var(--link);
+        white-space: nowrap;
+      }
+      .calc {
+        border: none;
+        margin: 18px 0 0;
+        padding: 0;
+        min-width: 0;
+      }
+      .calc legend {
+        padding: 0;
+        margin-bottom: 10px;
+        font-weight: 700;
+        color: var(--card-ink);
+      }
+      .calc-subjects {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .calc-subjects label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 8px 12px;
+        background: #fff;
+        border: 1px solid var(--card-line);
+        border-radius: 5px;
+        font-size: 0.92rem;
+        font-weight: 600;
+        line-height: 1.3;
+        color: var(--card-ink);
+        cursor: pointer;
+      }
+      .calc-subjects label:hover {
+        border-color: var(--accent);
+      }
+      .calc-subjects label:has(input:checked) {
+        border-color: var(--accent);
+        box-shadow: inset 0 0 0 1px var(--accent);
+      }
+      .calc-subjects input {
+        width: 20px;
+        height: 20px;
+        margin: 0;
+        flex-shrink: 0;
+        accent-color: var(--accent);
+      }
+      .calc-result {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px 24px;
+        margin: 14px 0 16px;
+        padding: 18px 20px;
+        border-radius: 5px;
+        background: var(--board);
+      }
+      .info-card .calc-result p {
+        color: var(--board-ink-soft);
+      }
+      .info-card .calc-result .calc-total {
+        font-size: 1.7rem;
+        font-weight: 700;
+        line-height: 1.25;
+        color: var(--board-ink);
+      }
+      .info-card a.calc-send,
+      .info-card a.calc-send:hover {
+        justify-content: center;
+        text-align: center;
+        color: var(--board);
+      }
+      .info-card a.calc-send:not([href]) {
+        opacity: 0.55;
+        cursor: not-allowed;
+        transform: none;
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .calc-result :focus-visible {
+        outline-color: #fff;
+      }
       .link-btn {
         display: inline-block;
         margin-top: 10px;
@@ -885,6 +986,16 @@
         .shots {
           grid-template-columns: 1fr;
         }
+        .calc-subjects {
+          grid-template-columns: 1fr;
+        }
+        .info-card {
+          padding: 22px 18px;
+        }
+        .calc-send {
+          width: 100%;
+          padding: 12px 8px;
+        }
         .cta-card {
           flex-direction: column;
           align-items: flex-start;
@@ -952,6 +1063,7 @@
 
         <div class="hero-note">
           Free to install &middot; Try it in Demo Mode first &middot;
+          <a href="#buy">GH&#8373;75 for one subject, paid once</a> &middot;
           <a href="#faq">Questions? See the FAQs</a>
         </div>
 
@@ -1116,29 +1228,71 @@
 
       <hr class="rule" />
 
-      <!-- 02b How to buy -->
+      <!-- 02b Price and how to buy -->
       <div class="section reveal" id="buy">
-        <div class="section-label"><span class="num">02b</span><span class="eyebrow">How to buy</span></div>
+        <div class="section-label"><span class="num">02b</span><span class="eyebrow">Price and how to buy</span></div>
+        <div class="info-card" id="price">
+          <h2>Pay once. It never expires.</h2>
+          <p class="price-line">
+            <b>GH&#8373;75</b> for your first subject, then <b>+ GH&#8373;50</b> for each further subject.
+          </p>
+          <p>Each subject covers Basic 7, 8 and 9 together. All nine subjects cost GH&#8373;475.</p>
+
+          <fieldset class="calc" id="calc">
+            <legend>Tick the subjects you want</legend>
+            <!-- The values are the names the licence tool accepts, so an order can be copied into it. -->
+            <div class="calc-subjects">
+              <label><input type="checkbox" name="subject" value="Computing" /> Computing</label>
+              <label><input type="checkbox" name="subject" value="Science" /> Science</label>
+              <label><input type="checkbox" name="subject" value="English Language" /> English Language</label>
+              <label><input type="checkbox" name="subject" value="Social Studies" /> Social Studies</label>
+              <label><input type="checkbox" name="subject" value="Mathematics" /> Mathematics</label>
+              <label><input type="checkbox" name="subject" value="Religious and Moral Education" /> Religious &amp; Moral Education</label>
+              <label><input type="checkbox" name="subject" value="Career Technology" /> Career Technology</label>
+              <label><input type="checkbox" name="subject" value="Creative Arts and Design" /> Creative Arts &amp; Design</label>
+              <label><input type="checkbox" name="subject" value="Ghanaian Language" /> Ghanaian Language</label>
+            </div>
+          </fieldset>
+          <div class="calc-result">
+            <div role="status">
+              <p id="calcCount">No subject ticked yet</p>
+              <p class="calc-total" id="calcTotal">GH&#8373;0</p>
+              <p>One-time payment</p>
+            </div>
+            <a class="btn btn-demo calc-send" id="calcSend" href="https://wa.me/233205334596" target="_blank" rel="noopener"
+              >Send this order on WhatsApp</a
+            >
+          </div>
+          <p>Pay by MoMo to <b>0553250089</b> (Benjamin Yankey).</p>
+        </div>
+
         <div class="info-card">
           <h2>Get your licence in 5 simple steps</h2>
-          <p style="margin-bottom: 12px">
-            The installer is free. You only pay when you are ready to unlock your subjects, one time, with no expiry.
-          </p>
           <ol>
             <li>Download and install Kofiekoye (free), then open it.</li>
             <li>
-              Click the orange <b>Buy / Activate</b> button in the bottom-right corner of the window, then
+              Click the <b>Buy / Activate</b> button in the bottom-right corner of the window, then
               <b>Click to Save Code to PDF</b> to save your computer's activation code.
             </li>
             <li>
-              Send that PDF and the subjects you want to the developer on
-              <a href="https://wa.me/233205334596" target="_blank" rel="noopener">WhatsApp (0205334596)</a>. The developer
-              will tell you the price.
+              Tick your subjects above and pay the total by MoMo to <b>0553250089</b> (Benjamin Yankey).
             </li>
-            <li>After payment you receive a <b>license.dat</b> file.</li>
+            <li>
+              Send the order on WhatsApp (0205334596) with the activation code PDF. Once your payment is seen, you
+              receive a <b>license.dat</b> file.
+            </li>
             <li>Click <b>Buy / Activate</b> again, choose <b>Browse for license.dat&hellip;</b> and select the file. Done.</li>
           </ol>
-          <a class="link-btn" href="https://wa.me/233205334596" target="_blank" rel="noopener">&#128172; Get a licence on WhatsApp</a>
+        </div>
+
+        <div class="info-card" id="add-subject">
+          <h2>Adding another subject later</h2>
+          <p>
+            Each subject you add costs <b>GH&#8373;50</b>; you don't pay again for the ones you have. Pay by MoMo, then
+            send us the new subject and your activation code PDF on WhatsApp. You receive <b>one new licence with
+            every subject you own</b>, old and new. Install it with <b>Buy / Activate</b>; it replaces the old one.
+          </p>
+          <a class="link-btn" href="https://wa.me/233205334596?text=Hello%2C%20I%20already%20have%20a%20Kofiekoye%20desktop%20licence%20and%20want%20to%20add%20a%20subject.%0ASubjects%20I%20have%3A%20%0ASubject%20to%20add%3A%20" target="_blank" rel="noopener">&#128172; Add a subject on WhatsApp</a>
         </div>
       </div>
 
@@ -1363,12 +1517,19 @@
           <details class="faq-item">
             <summary>How much does it cost?</summary>
             <p>
-              You pay once, per subject, with no expiry or yearly renewal. For the price, contact the developer on
-              <a href="https://wa.me/233205334596" target="_blank" rel="noopener">WhatsApp (0205334596)</a>.
+              GH&#8373;75 for your first subject, then GH&#8373;50 for each further subject, paid once with no expiry or
+              yearly renewal. Each subject covers Basic 7, 8 and 9. <a href="#buy">Work out your total</a>.
             </p>
           </details>
           <details class="faq-item">
-            <summary>Can I add a subject later, or move to a new computer?</summary>
+            <summary>Can I add a subject later?</summary>
+            <p>
+              Yes, for GH&#8373;50 a subject. You receive one new licence with every subject you own, old and new.
+              <a href="#add-subject">See how</a>.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I move to a new computer?</summary>
             <p>
               Contact the developer on
               <a href="https://wa.me/233205334596" target="_blank" rel="noopener">WhatsApp (0205334596)</a> with the
@@ -1420,6 +1581,42 @@
       document.getElementById("scrollBottomBtn").addEventListener("click", function () {
         window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
       });
+
+      // Desktop price in GH₵: the first subject, then each further one.
+      var FIRST_SUBJECT = 75;
+      var NEXT_SUBJECT = 50;
+      var calc = document.getElementById("calc");
+      function updateCalc() {
+        var picked = Array.from(calc.querySelectorAll("input:checked"), function (box) {
+          return box.value;
+        });
+        var count = picked.length;
+        var total = count ? FIRST_SUBJECT + NEXT_SUBJECT * (count - 1) : 0;
+        var send = document.getElementById("calcSend");
+        document.getElementById("calcTotal").textContent = "GH₵" + total;
+        document.getElementById("calcCount").textContent = count
+          ? count + (count === 1 ? " subject" : " subjects") + ", Basic 7, 8 and 9"
+          : "No subject ticked yet";
+        if (!count) {
+          send.removeAttribute("href");
+          send.textContent = "Tick a subject to order";
+          return;
+        }
+        var message = [
+          "Hello, I want the Kofiekoye desktop version.",
+          "Subjects (" + count + "): " + picked.join(", "),
+          "Classes: Basic 7, 8 and 9",
+          "One-time total: GH₵" + total,
+          "MoMo: 0553250089 (Benjamin Yankey)",
+          "My name: ",
+        ].join("\n");
+        send.href = "https://wa.me/233205334596?text=" + encodeURIComponent(message);
+        send.textContent = "Send this order on WhatsApp";
+      }
+      calc.addEventListener("change", updateCalc);
+      // Browsers restore ticks when a teacher comes back from WhatsApp.
+      window.addEventListener("pageshow", updateCalc);
+      updateCalc();
 
       var reveals = document.querySelectorAll(".reveal");
       if ("IntersectionObserver" in window) {
