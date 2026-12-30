@@ -835,6 +835,31 @@
         flex-shrink: 0;
         accent-color: var(--accent);
       }
+      .calc-buyer {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+      }
+      .calc-buyer label {
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--card-ink);
+      }
+      .calc-buyer input {
+        display: block;
+        width: 100%;
+        min-height: 48px;
+        margin-top: 6px;
+        padding: 8px 12px;
+        background: #fff;
+        border: 1px solid var(--card-line);
+        border-radius: 5px;
+        font: inherit;
+        font-size: 1rem;
+        font-weight: 400;
+        color: var(--card-ink);
+      }
       .calc-result {
         display: flex;
         align-items: center;
@@ -1052,14 +1077,14 @@
         </div>
 
         <div class="download-group" style="margin-top: 14px">
-          <a class="btn btn-demo" href="https://wa.me/233205334596" target="_blank" rel="noopener"
+          <a class="btn btn-demo" href="https://wa.me/233553250089" target="_blank" rel="noopener"
             >Get a licence on WhatsApp</a
           >
         </div>
 
         <div class="hero-note">
           Free to install &middot; Try it in Demo Mode first &middot;
-          <a href="#buy">GH&#8373;75 for one subject, paid once</a> &middot;
+          <a href="#buy">GH&#8373;50 for one subject, paid once</a> &middot;
           <a href="#faq">Questions? See the FAQs</a>
         </div>
 
@@ -1230,9 +1255,9 @@
         <div class="info-card" id="price">
           <h2>Pay once. It never expires.</h2>
           <p class="price-line">
-            <b>GH&#8373;75</b> for your first subject, then <b>+ GH&#8373;50</b> for each further subject.
+            <b>GH&#8373;50</b> for your first subject, then <b>+ GH&#8373;25</b> for each further subject.
           </p>
-          <p>Each subject covers Basic 7, 8 and 9 together. All nine subjects cost GH&#8373;475.</p>
+          <p>Each subject covers Basic 7, 8 and 9 together. All nine subjects cost GH&#8373;250.</p>
 
           <fieldset class="calc" id="calc">
             <legend>Tick the subjects you want</legend>
@@ -1249,13 +1274,18 @@
               <label><input type="checkbox" name="subject" value="Ghanaian Language" /> Ghanaian Language</label>
             </div>
           </fieldset>
+          <div class="calc-buyer" id="buyer">
+            <label>Your name <input type="text" id="buyerName" autocomplete="name" maxlength="60" /></label>
+            <label>Your phone number
+              <input type="tel" id="buyerPhone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="0244000000" /></label>
+          </div>
           <div class="calc-result">
             <div role="status">
               <p id="calcCount">No subject ticked yet</p>
               <p class="calc-total" id="calcTotal">GH&#8373;0</p>
               <p>One-time payment</p>
             </div>
-            <a class="btn btn-demo calc-send" id="calcSend" href="https://wa.me/233205334596" target="_blank" rel="noopener"
+            <a class="btn btn-demo calc-send" id="calcSend" href="https://wa.me/233553250089" target="_blank" rel="noopener"
               >Send this order on WhatsApp</a
             >
           </div>
@@ -1271,10 +1301,10 @@
               <b>Click to Save Code to PDF</b> to save your computer's activation code.
             </li>
             <li>
-              Tick your subjects above and pay the total by MoMo to <b>0553250089</b> (Benjamin Yankey).
+              Tick your subjects above, type your name and phone number, and pay the total by MoMo to <b>0553250089</b> (Benjamin Yankey).
             </li>
             <li>
-              Send the order on WhatsApp (0205334596) with the activation code PDF. Once your payment is seen, you
+              Send the order on WhatsApp (0553250089) with the activation code PDF. Once your payment is seen, you
               receive a <b>license.dat</b> file.
             </li>
             <li>Click <b>Buy / Activate</b> again, choose <b>Browse for license.dat&hellip;</b> and select the file. Done.</li>
@@ -1284,7 +1314,7 @@
         <div class="info-card" id="add-subject">
           <h2>Adding another subject later</h2>
           <p>
-            Each subject you add costs <b>GH&#8373;50</b>; you don't pay again for the ones you have. Pay by MoMo, then
+            Each subject you add costs <b>GH&#8373;25</b>; you don't pay again for the ones you have. Pay by MoMo, then
             send us the new subject and your activation code PDF on WhatsApp. You receive <b>one new licence with
             every subject you own</b>, old and new. In Kofiekoye, click <b>Add a Subject</b> (bottom-right) and
             choose the new licence file. It replaces the old one, and your saved plans stay.
@@ -1292,7 +1322,7 @@
           <p>
             Using version 1.0.1 or older? Install 1.0.2 over it first; your licence and saved plans stay.
           </p>
-          <a class="link-btn" href="https://wa.me/233205334596?text=Hello%2C%20I%20already%20have%20a%20Kofiekoye%20desktop%20licence%20and%20want%20to%20add%20a%20subject.%0ASubjects%20I%20have%3A%20%0ASubject%20to%20add%3A%20" target="_blank" rel="noopener">&#128172; Add a subject on WhatsApp</a>
+          <a class="link-btn" href="https://wa.me/233553250089?text=Hello%2C%20I%20already%20have%20a%20Kofiekoye%20desktop%20licence%20and%20want%20to%20add%20a%20subject.%0ASubjects%20I%20have%3A%20%0ASubject%20to%20add%3A%20%0AMy%20name%3A%20%0AMy%20phone%20number%3A%20" target="_blank" rel="noopener">&#128172; Add a subject on WhatsApp</a>
         </div>
       </div>
 
@@ -1437,18 +1467,18 @@
           <h2>Scan to chat on WhatsApp</h2>
           <div class="qr-wrap">
             <img
-              src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=8&data=https%3A%2F%2Fwa.me%2F233205334596"
+              src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=8&data=https%3A%2F%2Fwa.me%2F233553250089"
               width="200"
               height="200"
               loading="lazy"
-              alt="QR code that opens a WhatsApp chat with CosmopoliTech Solutions on 0205334596"
+              alt="QR code that opens a WhatsApp chat with CosmopoliTech Solutions on 0553250089"
             />
             <p class="qr-caption">
               Point your phone's camera at this code to open a WhatsApp chat with
-              <span class="qr-number">0205334596</span> &mdash; for licences, adding subjects or moving to a new
+              <span class="qr-number">0553250089</span> &mdash; for licences, adding subjects or moving to a new
               computer.
             </p>
-            <a class="link-btn" href="https://wa.me/233205334596" target="_blank" rel="noopener"
+            <a class="link-btn" href="https://wa.me/233553250089" target="_blank" rel="noopener"
               >&#128172; Or tap here to open WhatsApp</a
             >
           </div>
@@ -1517,14 +1547,14 @@
           <details class="faq-item">
             <summary>How much does it cost?</summary>
             <p>
-              GH&#8373;75 for your first subject, then GH&#8373;50 for each further subject, paid once with no expiry or
+              GH&#8373;50 for your first subject, then GH&#8373;25 for each further subject, paid once with no expiry or
               yearly renewal. Each subject covers Basic 7, 8 and 9. <a href="#buy">Work out your total</a>.
             </p>
           </details>
           <details class="faq-item">
             <summary>Can I add a subject later?</summary>
             <p>
-              Yes, for GH&#8373;50 a subject. You receive one new licence with every subject you own, old and new.
+              Yes, for GH&#8373;25 a subject. You receive one new licence with every subject you own, old and new.
               <a href="#add-subject">See how</a>.
             </p>
           </details>
@@ -1532,7 +1562,7 @@
             <summary>Can I move to a new computer?</summary>
             <p>
               Contact the developer on
-              <a href="https://wa.me/233205334596" target="_blank" rel="noopener">WhatsApp (0205334596)</a> with the
+              <a href="https://wa.me/233553250089" target="_blank" rel="noopener">WhatsApp (0553250089)</a> with the
               activation code from the computer you want to use.
             </p>
           </details>
@@ -1557,7 +1587,7 @@
       <footer>
         <div>
           &copy; <span id="y"></span> <b>Kofiekoye</b> &mdash; The Solution to 'Homework for the homework giver' &middot; CosmopoliTech Solutions &middot; WhatsApp:
-          <a href="https://wa.me/233205334596" target="_blank" rel="noopener">0205334596</a>
+          <a href="https://wa.me/233553250089" target="_blank" rel="noopener">0553250089</a>
         </div>
         <div>
           <a href="#features">Features</a>
@@ -1583,9 +1613,15 @@
       });
 
       // Desktop price in GH₵: the first subject, then each further one.
-      var FIRST_SUBJECT = 75;
-      var NEXT_SUBJECT = 50;
+      var FIRST_SUBJECT = 50;
+      var NEXT_SUBJECT = 25;
       var calc = document.getElementById("calc");
+      var buyer = document.getElementById("buyer");
+      // A Ghana number as ten digits ("+233 24..." becomes "024..."), or "" when it isn't one.
+      function ghanaPhone(typed) {
+        var digits = typed.replace(/\D/g, "").replace(/^(00)?233(0?)(?=\d{9}$)/, "0");
+        return /^0\d{9}$/.test(digits) ? digits : "";
+      }
       function updateCalc() {
         var picked = Array.from(calc.querySelectorAll("input:checked"), function (box) {
           return box.value;
@@ -1597,9 +1633,18 @@
         document.getElementById("calcCount").textContent = count
           ? count + (count === 1 ? " subject" : " subjects") + ", Basic 7, 8 and 9"
           : "No subject ticked yet";
-        if (!count) {
+        var name = document.getElementById("buyerName").value.trim();
+        var phone = ghanaPhone(document.getElementById("buyerPhone").value);
+        var missing = !count
+          ? "Tick a subject to order"
+          : !name
+            ? "Type your name to order"
+            : !phone
+              ? "Type your 10-digit phone number to order"
+              : "";
+        if (missing) {
           send.removeAttribute("href");
-          send.textContent = "Tick a subject to order";
+          send.textContent = missing;
           return;
         }
         var message = [
@@ -1608,12 +1653,14 @@
           "Classes: Basic 7, 8 and 9",
           "One-time total: GH₵" + total,
           "MoMo: 0553250089 (Benjamin Yankey)",
-          "My name: ",
+          "My name: " + name,
+          "My phone number: " + phone,
         ].join("\n");
-        send.href = "https://wa.me/233205334596?text=" + encodeURIComponent(message);
+        send.href = "https://wa.me/233553250089?text=" + encodeURIComponent(message);
         send.textContent = "Send this order on WhatsApp";
       }
       calc.addEventListener("change", updateCalc);
+      buyer.addEventListener("input", updateCalc);
       // Browsers restore ticks when a teacher comes back from WhatsApp.
       window.addEventListener("pageshow", updateCalc);
       updateCalc();
