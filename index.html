@@ -6,7 +6,7 @@
     <title>Kofiekoye: Scheme of Learning and Lesson Plans for Windows</title>
     <meta
       name="description"
-      content="Windows app for Basic 7, 8 and 9 teachers in Ghana. Make a full term of Schemes of Learning and Lesson Plans (NaCCA-based curriculum) in Word and PDF."
+      content="Windows app for Basic 7, 8 and 9 teachers in Ghana. Make a full term of Schemes of Learning and Lesson Plans (NaCCA-based curriculum) as print-ready PDFs."
     />
     <link rel="icon" type="image/png" href="./images/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -641,7 +641,7 @@
         border: 1px dashed var(--ink-soft);
       }
 
-      /* Demo media (GIFs) */
+      /* Pictures of the app */
       .shots {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -662,8 +662,7 @@
         overflow: hidden;
         position: relative;
       }
-      .shot .frame img,
-      .shot .frame video {
+      .shot .frame img {
         width: 100%;
         height: 100%;
         object-fit: cover;
@@ -683,24 +682,6 @@
       }
       .shot figcaption b {
         color: var(--ink);
-      }
-
-      .video-embed {
-        position: relative;
-        width: 100%;
-        aspect-ratio: 16/9;
-        border-radius: 6px;
-        overflow: hidden;
-        border: 1px solid var(--card-line);
-        background: var(--card);
-      }
-      .video-embed iframe {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        border: 0;
       }
 
       /* FAQ */
@@ -1044,7 +1025,7 @@
           <a href="#features">Features</a>
           <a href="#how" class="hide-sm">How it works</a>
           <a href="#buy" class="buy-link">Buy</a>
-          <a href="#video-demo" class="hide-sm">Demo</a>
+          <a href="#demo" class="hide-sm">Pictures</a>
           <a href="#faq" class="hide-sm">FAQs</a>
           <a class="pill" href="#download">Download</a>
         </div>
@@ -1056,7 +1037,7 @@
       <div class="corner-badge">
         <span>&middot; NaCCA CCP aligned</span>
         <span>&middot; Basic 7 &ndash; 9</span>
-        <span>&middot; Word &amp; PDF</span>
+        <span>&middot; Print-ready PDF</span>
       </div>
 
       <div class="hero-inner">
@@ -1069,10 +1050,10 @@
           <!-- The installer is attached to the latest GitHub Release of this repository. -->
           <a
             class="dl-btn"
-            href="https://github.com/cosmopolitechdev-tech/kofiekoye/releases/download/v1.0.2/KofiekoyeSetup_JHS_1.0.2.exe"
+            href="https://github.com/cosmopolitechdev-tech/kofiekoye/releases/download/v1.0.3/KofiekoyeSetup_JHS_1.0.3.exe"
             download
             ><span class="dl-edition">&#11015; Download Kofiekoye</span
-            ><span class="dl-sub">Version 1.0.2 (JHS, Basic 7&ndash;9) &middot; Windows 10/11 64-bit &middot; 29 MB</span></a
+            ><span class="dl-sub">Version 1.0.3 (JHS, Basic 7&ndash;9) &middot; Windows 10/11 64-bit &middot; 25 MB</span></a
           >
         </div>
 
@@ -1104,12 +1085,11 @@
         <p class="intro">
           Kofiekoye is a Windows desktop application for Junior High School teachers in Ghana that generates
           Schemes of Learning and Lesson Plans automatically &mdash; weekly or termly. Pick your subject, class and
-          term, set your weekly periods and lesson delivery times once, and it builds your weekly or termly and
-          annual Scheme of Learning in a one-page (or multi-page) Lesson Plan (word or pdf). You can also
-          flexibly customize each scheme or lesson plan to suit your own classroom &mdash; editing the lesson
-          starter, main activities, resources and Performance Indicator &mdash; all aligned to the NaCCA Common Core
-          Programme curriculum and Teacher's Resource Pack, and exported as editable Word documents and print-ready
-          PDFs.
+          term, set your weekly periods and lesson times once, and it builds your termly and annual Schemes of
+          Learning and a one-page Lesson Plan for every lesson. You can change each lesson inside the app to suit
+          your own classroom &mdash; the starter, main activities, resources, assessment, homework and Performance
+          Indicator &mdash; then save it as a print-ready PDF. Everything is aligned to the NaCCA Common Core
+          Programme curriculum.
         </p>
       </div>
 
@@ -1125,8 +1105,8 @@
             <h3>Automatic Year Plan</h3>
             <p>
               Enter the number of weeks in each term and choose 2 or 3 lessons a week. Kofiekoye spreads every
-              strand of the curriculum across the three terms in proportion, in curriculum order, so each term covers
-              its fair share without you picking indicators week by week.
+              strand of the curriculum across the terms in proportion (three terms in Basic 7 and 8, two in Basic 9),
+              in curriculum order, so each term covers its fair share without you picking indicators week by week.
             </p>
           </div>
           <div class="feat">
@@ -1143,7 +1123,7 @@
             <p>
               A landscape lesson plan for every period &mdash; performance indicator, starter, main activities,
               assessment, resources, key words, plenary, homework, cross-curriculum links and learner difficulties
-              &mdash; with each period on its own page inside one multi-page document, or exported one page at a time.
+              &mdash; with each period on its own page. Make the whole term in one PDF, or one week at a time.
             </p>
           </div>
           <div class="feat">
@@ -1156,18 +1136,18 @@
           </div>
           <div class="feat">
             <span class="dot"></span>
-            <h3>Flexible, editable, yours</h3>
+            <h3>Change any lesson in the app</h3>
             <p>
-              Not just automatic &mdash; open any scheme or lesson plan and customize the starter, main activities,
-              resources or Performance Indicator to fit your own classroom before you print or submit.
+              Not just automatic &mdash; open any saved lesson, choose its activities or type your own, and change the
+              starter, resources, assessment, homework or Performance Indicator. Then make the PDF again.
             </p>
           </div>
           <div class="feat">
             <span class="dot"></span>
-            <h3>Word and PDF</h3>
+            <h3>Print-ready PDF</h3>
             <p>
-              Every document is saved as an editable Word file and a print-ready PDF, so you can adjust anything
-              before you print or submit.
+              Every document is a PDF that looks the same on every computer and printer, with clear mathematical
+              signs and powers. You choose the folder and the file name.
             </p>
           </div>
           <div class="feat">
@@ -1183,8 +1163,8 @@
             <span class="dot"></span>
             <h3>Built-in curriculum content</h3>
             <p>
-              Activities, assessment questions, resources with projector/no-projector alternatives, and homework written from
-              the NaCCA curriculum exemplars for Basic 7, 8 and 9 &mdash; no internet or PDF hunting needed.
+              Activities, assessment questions, resources with projector/no-projector alternatives, and homework for
+              Basic 7, 8 and 9 are already in the app &mdash; no internet or PDF hunting needed.
             </p>
           </div>
         </div>
@@ -1203,7 +1183,7 @@
               <h3>Install and create your admin account</h3>
               <p>
                 Run the installer, then create your administrator account. You receive a recovery key so you can
-                reset your password yourself if you ever forget it.
+                get back in yourself if you ever forget your username or password.
               </p>
             </div>
           </div>
@@ -1221,16 +1201,20 @@
             <span class="n">3</span>
             <div>
               <h3>Set your weekly timetable once</h3>
-              <p>Tell it which days, periods and times your lessons fall on. It reuses them for every week.</p>
+              <p>
+                Tell it which days, periods and times your lessons fall on. It reuses them for every week. Numbered
+                steps and a blinking arrow show you what to fill in next.
+              </p>
             </div>
           </div>
           <div class="step">
             <span class="n">4</span>
             <div>
-              <h3>Generate, edit, export to pdf/word</h3>
+              <h3>Generate, change, save as PDF</h3>
               <p>
                 Pick the term and the first week-ending date, then generate the Scheme of Learning, the Annual Scheme
-                of Learning and the Lesson Plans. Open the Word files to make any changes, or print the PDFs.
+                of Learning and the Lesson Plans as PDFs. To change a lesson, open it in the Lesson Plan (Week by Week) tab
+                and make its PDF again.
               </p>
             </div>
           </div>
@@ -1239,8 +1223,8 @@
             <div>
               <h3>Prefer to plan week by week?</h3>
               <p>
-                Use the Scheme of Learning (Week by Week) and Lesson Plan (Week by Week) tabs to choose indicators yourself and create a plan for
-                one week or all weeks.
+                Use the Scheme of Learning (Week by Week) and Lesson Plan (Week by Week) tabs to choose the topics yourself and make a plan for
+                one lesson, one week or the whole term.
               </p>
             </div>
           </div>
@@ -1320,7 +1304,7 @@
             choose the new licence file. It replaces the old one, and your saved plans stay.
           </p>
           <p>
-            Using version 1.0.1 or older? Install 1.0.2 over it first; your licence and saved plans stay.
+            Using version 1.0.2 or older? Install 1.0.3 over it first; your licence and saved plans stay.
           </p>
           <a class="link-btn" href="https://wa.me/233553250089?text=Hello%2C%20I%20already%20have%20a%20Kofiekoye%20desktop%20licence%20and%20want%20to%20add%20a%20subject.%0ASubjects%20I%20have%3A%20%0ASubject%20to%20add%3A%20%0AMy%20name%3A%20%0AMy%20phone%20number%3A%20" target="_blank" rel="noopener">&#128172; Add a subject on WhatsApp</a>
         </div>
@@ -1351,68 +1335,35 @@
 
       <hr class="rule" />
 
-      <!-- 04 See it in action: GIF slots -->
+      <!-- 04 See it in action: pictures of the app -->
       <div class="section reveal" id="demo">
         <div class="section-label"><span class="num">04</span><span class="eyebrow">See it in action</span></div>
 
-        <!-- Put the GIFs in ./images/ with these file names (or change the src values). -->
         <div class="shots">
           <figure class="shot">
-            <div class="frame">
-              <video autoplay muted loop playsinline poster="./images/automatic_year_plan.jpg" aria-label="Automatic Year Plan computing a year plan">
-                <source src="./images/automatic_year_plan.mp4" type="video/mp4" />
-                Automatic Year Plan computing a year plan
-              </video>
-            </div>
-            <figcaption><b>Automatic Year Plan</b> &mdash; weeks per term, lessons per week, Compute Year Plan.</figcaption>
+            <a class="frame" href="./images/year-plan.jpg" target="_blank" rel="noopener">
+              <img src="./images/year-plan.jpg" width="1280" height="800" loading="lazy" alt="Automatic Year Plan: choose your weeks and lessons, and the numbered steps show what comes next." />
+            </a>
+            <figcaption><b>Automatic Year Plan</b> &mdash; choose your weeks and lessons, and the numbered steps show what comes next.</figcaption>
           </figure>
           <figure class="shot">
-            <div class="frame">
-              <video autoplay muted loop playsinline poster="./images/weekly_timetable.jpg" aria-label="Setting the weekly timetable">
-                <source src="./images/weekly_timetable.mp4" type="video/mp4" />
-                Setting the weekly timetable
-              </video>
-            </div>
-            <figcaption><b>Weekly timetable</b> &mdash; set your days, periods and times once.</figcaption>
+            <a class="frame" href="./images/choose-topic.jpg" target="_blank" rel="noopener">
+              <img src="./images/choose-topic.jpg" width="1280" height="800" loading="lazy" alt="Choose and change a lesson: press the activities you want, or type your own." />
+            </a>
+            <figcaption><b>Choose and change a lesson</b> &mdash; press the activities you want, or type your own.</figcaption>
           </figure>
           <figure class="shot">
-            <div class="frame">
-              <video autoplay muted loop playsinline poster="./images/scheme_of_learning.jpg" aria-label="Generating a Scheme of Learning">
-                <source src="./images/scheme_of_learning.mp4" type="video/mp4" />
-                Generating a Scheme of Learning
-              </video>
-            </div>
-            <figcaption><b>Scheme of Learning</b> &mdash; termly and annual schemes in Word and PDF.</figcaption>
+            <a class="frame" href="./images/scheme-of-learning.jpg" target="_blank" rel="noopener">
+              <img src="./images/scheme-of-learning.jpg" width="1280" height="800" loading="lazy" alt="Scheme of Learning: a termly scheme, ready to print." />
+            </a>
+            <figcaption><b>Scheme of Learning</b> &mdash; a termly scheme, ready to print.</figcaption>
           </figure>
           <figure class="shot">
-            <div class="frame">
-              <video autoplay muted loop playsinline poster="./images/leson_plans.jpg" aria-label="Generating one-page lesson plans">
-                <source src="./images/leson_plans.mp4" type="video/mp4" />
-                Generating one-page lesson plans
-              </video>
-            </div>
-            <figcaption><b>Lesson Plans</b> &mdash; a one-page plan for every period of the term.</figcaption>
+            <a class="frame" href="./images/lesson-plan.jpg" target="_blank" rel="noopener">
+              <img src="./images/lesson-plan.jpg" width="1280" height="800" loading="lazy" alt="Lesson Plan: one page for every lesson, with clear mathematical signs." />
+            </a>
+            <figcaption><b>Lesson Plan</b> &mdash; one page for every lesson, with clear mathematical signs.</figcaption>
           </figure>
-        </div>
-      </div>
-
-      <hr class="rule" />
-
-      <!-- 04b Demo video -->
-      <div class="section reveal" id="video-demo">
-        <div class="section-label"><span class="num">04b</span><span class="eyebrow">Watch the demo</span></div>
-        <p class="intro">
-          Watch Kofiekoye compute a Year Plan and generate a full Scheme of Learning and Lesson Plans, start to
-          finish.
-        </p>
-        <div class="video-embed">
-          <iframe
-            src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
-            title="Kofiekoye demo video"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen
-          ></iframe>
         </div>
       </div>
 
@@ -1444,9 +1395,9 @@
           <h2>Try first, then activate</h2>
           <ul>
             <li>
-              The installer is free. Without a licence the app runs in <b>Demo Mode</b>: every subject's real
-              curriculum, with documents covering the first 2 weeks (Lesson Plans: Term 1) and a DEMO watermark, and
-              one free export of each document type, so you can judge the real lessons before you buy.
+              The installer is free. Without a licence the app runs in <b>Demo Mode</b>. For each subject you can make
+              the Week 1 lesson plan of Basic 7, Term 1. Schemes of Learning need a licence. Every
+              page has a DEMO watermark, so you can judge the real lessons before you buy.
             </li>
             <li>
               You pay for the <b>subjects</b> you teach. A licence is issued for your computer and those subjects.
@@ -1494,8 +1445,8 @@
           <details class="faq-item">
             <summary>Which classes and curriculum does it follow?</summary>
             <p>
-              Basic 7, 8 and 9 (JHS), using the NaCCA Common Core Programme (CCP) curriculum's strands, sub-strands,
-              content standards, indicators and exemplars.
+              Basic 7, 8 and 9 (JHS), following the strands, sub-strands, content standards and indicators of the
+              NaCCA Common Core Programme (CCP) curriculum.
             </p>
           </details>
           <details class="faq-item">
@@ -1504,25 +1455,31 @@
           </details>
           <details class="faq-item">
             <summary>Can I edit the lesson plans?</summary>
-            <p>Yes. Every plan is also saved as a Word document, so you can change anything before printing.</p>
+            <p>
+              Yes, inside the app. Open the lesson in the Lesson Plan (Week by Week) tab, choose other activities or type your
+              own, change the starter, resources, assessment, homework or Performance Indicator, then make the PDF again.
+            </p>
           </details>
           <details class="faq-item">
             <summary>Do I need Microsoft Word or any other software?</summary>
             <p>
-              No extra software is needed to generate the PDFs. You only need Word (or another word processor) if you
-              want to edit the Word files.
+              No. Kofiekoye makes the PDFs by itself, and you make your changes inside the app. Any PDF reader, such as
+              the browser already on your computer, opens and prints them.
             </p>
           </details>
           <details class="faq-item">
             <summary>What if my term has more lessons than weeks?</summary>
             <p>
-              The Automatic Year Plan fits the curriculum into the weeks and lessons per week you enter. If a term's share does
-              not fit, it tells you what was left over instead of stopping.
+              The Automatic Year Plan fills the weeks and lessons per week you enter, in the order of the curriculum. When the
+              year has few periods, some lessons are taught together in one period.
             </p>
           </details>
           <details class="faq-item">
-            <summary>I forgot my password. What now?</summary>
-            <p>Use the recovery key you received when you created your admin account to reset it inside the app.</p>
+            <summary>I forgot my username or password. What now?</summary>
+            <p>
+              Click "Forgot username or password?" on the sign-in window and type the recovery key you received when you
+              created your admin account. The app shows your username and lets you set a new password.
+            </p>
           </details>
           <details class="faq-item">
             <summary>Windows says "Windows protected your PC" when I install. Is it safe?</summary>
@@ -1561,9 +1518,10 @@
           <details class="faq-item">
             <summary>Can I move to a new computer?</summary>
             <p>
-              Contact the developer on
-              <a href="https://wa.me/233553250089" target="_blank" rel="noopener">WhatsApp (0553250089)</a> with the
-              activation code from the computer you want to use.
+              Yes. If your computer is lost, stolen, spoilt or replaced, you get <b>one free replacement licence</b>, once
+              only. After that, each replacement costs GH&#8373;30. Send us a
+              <a href="https://wa.me/233553250089" target="_blank" rel="noopener">WhatsApp message (0553250089)</a> from
+              the phone number you bought with, with the activation code of the new computer.
             </p>
           </details>
         </div>
@@ -1577,7 +1535,7 @@
           </div>
           <a
             class="dl-btn"
-            href="https://github.com/cosmopolitechdev-tech/kofiekoye/releases/download/v1.0.2/KofiekoyeSetup_JHS_1.0.2.exe"
+            href="https://github.com/cosmopolitechdev-tech/kofiekoye/releases/download/v1.0.3/KofiekoyeSetup_JHS_1.0.3.exe"
             download
             ><span class="dl-edition">&#11015; Download</span><span class="dl-sub">Windows installer</span></a
           >

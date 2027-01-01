@@ -2,7 +2,7 @@
 
 **The Solution to 'Homework for the homework giver'** — an automatic and customizable Scheme of Learning &
 Lesson Plan generator for Junior High School (Basic 7–9) teachers in Ghana, aligned to the NaCCA Common Core
-Programme curriculum. Exports editable Word documents and print-ready PDFs.
+Programme curriculum. Makes print-ready PDFs; every change is made inside the app.
 
 - **Website:** https://kofiekoye.cosmopolitechsolutions.com
 - **Download the latest version (Windows 10/11, 64-bit):**
