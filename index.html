@@ -655,14 +655,14 @@
         background: var(--card);
         border: 1px solid var(--card-line);
         border-radius: 6px;
-        aspect-ratio: 16/10;
+        aspect-ratio: 16/9;
         display: flex;
         align-items: center;
         justify-content: center;
         overflow: hidden;
         position: relative;
       }
-      .shot .frame img {
+      .shot .frame video {
         width: 100%;
         height: 100%;
         object-fit: cover;
@@ -1025,7 +1025,7 @@
           <a href="#features">Features</a>
           <a href="#how" class="hide-sm">How it works</a>
           <a href="#buy" class="buy-link">Buy</a>
-          <a href="#demo" class="hide-sm">Pictures</a>
+          <a href="#demo" class="hide-sm">Videos</a>
           <a href="#faq" class="hide-sm">FAQs</a>
           <a class="pill" href="#download">Download</a>
         </div>
@@ -1335,34 +1335,34 @@
 
       <hr class="rule" />
 
-      <!-- 04 See it in action: pictures of the app -->
+      <!-- 04 See it in action: short silent videos of the app -->
       <div class="section reveal" id="demo">
         <div class="section-label"><span class="num">04</span><span class="eyebrow">See it in action</span></div>
 
         <div class="shots">
           <figure class="shot">
-            <a class="frame" href="./images/year-plan.jpg" target="_blank" rel="noopener">
-              <img src="./images/year-plan.jpg" width="1280" height="800" loading="lazy" alt="Automatic Year Plan: choose your weeks and lessons, and the numbered steps show what comes next." />
-            </a>
-            <figcaption><b>Automatic Year Plan</b> &mdash; choose your weeks and lessons, and the numbered steps show what comes next.</figcaption>
+            <div class="frame">
+              <video src="./images/year-plan.mp4" poster="./images/year-plan-video.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Short video without sound: Automatic Year Plan"></video>
+            </div>
+            <figcaption><b>Automatic Year Plan</b> &mdash; choose your subject and class, set your timetable, and the app shows you the next step.</figcaption>
           </figure>
           <figure class="shot">
-            <a class="frame" href="./images/choose-topic.jpg" target="_blank" rel="noopener">
-              <img src="./images/choose-topic.jpg" width="1280" height="800" loading="lazy" alt="Choose and change a lesson: press the activities you want, or type your own." />
-            </a>
+            <div class="frame">
+              <video src="./images/choose-lesson.mp4" poster="./images/choose-lesson-video.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Short video without sound: Choose and change a lesson"></video>
+            </div>
             <figcaption><b>Choose and change a lesson</b> &mdash; press the activities you want, or type your own.</figcaption>
           </figure>
           <figure class="shot">
-            <a class="frame" href="./images/scheme-of-learning.jpg" target="_blank" rel="noopener">
-              <img src="./images/scheme-of-learning.jpg" width="1280" height="800" loading="lazy" alt="Scheme of Learning: a termly scheme, ready to print." />
-            </a>
-            <figcaption><b>Scheme of Learning</b> &mdash; a termly scheme, ready to print.</figcaption>
+            <div class="frame">
+              <video src="./images/scheme-of-learning.mp4" poster="./images/scheme-of-learning-video.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Short video without sound: Scheme of Learning"></video>
+            </div>
+            <figcaption><b>Scheme of Learning</b> &mdash; the whole term, ready to print.</figcaption>
           </figure>
           <figure class="shot">
-            <a class="frame" href="./images/lesson-plan.jpg" target="_blank" rel="noopener">
-              <img src="./images/lesson-plan.jpg" width="1280" height="800" loading="lazy" alt="Lesson Plan: one page for every lesson, with clear mathematical signs." />
-            </a>
-            <figcaption><b>Lesson Plan</b> &mdash; one page for every lesson, with clear mathematical signs.</figcaption>
+            <div class="frame">
+              <video src="./images/lesson-plans.mp4" poster="./images/lesson-plans-video.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Short video without sound: Lesson Plans"></video>
+            </div>
+            <figcaption><b>Lesson Plans</b> &mdash; one page for every lesson, with clear mathematical signs.</figcaption>
           </figure>
         </div>
       </div>
@@ -1642,6 +1642,25 @@
       } else {
         reveals.forEach(function (el) {
           el.classList.add("in");
+        });
+      }
+
+      // The short videos play only while they are on the screen, and not for someone saving data.
+      var saving = navigator.connection && navigator.connection.saveData;
+      var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if ("IntersectionObserver" in window && !saving && !calm) {
+        var player = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              // A browser may refuse to start it; the picture and the play button are still there.
+              if (e.isIntersecting) e.target.play().catch(function () {});
+              else e.target.pause();
+            });
+          },
+          { threshold: 0.6 },
+        );
+        document.querySelectorAll(".shot video").forEach(function (video) {
+          player.observe(video);
         });
       }
 
