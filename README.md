@@ -19,5 +19,5 @@ The application's source code is not stored here.
 
 ## Contact
 
-**CosmopoliTech Solutions** — WhatsApp **0553250089** (https://wa.me/233553250089), for licences, adding
+**CosmopoliTech Solutions** — WhatsApp **0555802314** (https://wa.me/233555802314), for licences, adding
 subjects, moving to a new computer, or reporting a problem.
